@@ -23,7 +23,5 @@ namespace rl{
             int64_t windowMs;
 
             std:: unordered_map<std::string,clientState> clients;
-
-
     };
 };

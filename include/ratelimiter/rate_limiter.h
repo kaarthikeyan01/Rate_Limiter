@@ -16,4 +16,4 @@ public:
     virtual RateLimitResult allow(const std::string& clientId, int64_t nowMs) = 0;
 };
 
-}  // namespace rl
+}  
