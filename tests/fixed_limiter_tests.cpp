@@ -27,15 +27,15 @@ TEST(FixedWindow, RejectedRequestReportsRetryAfter) {
     auto r = limiter.allow("alice", 300);
 
     EXPECT_FALSE(r.allowed);
-    EXPECT_EQ(r.retryAfterMs, 700);  // window ends at 1000, now is 300
+    EXPECT_EQ(r.retryAfterMs, 700);  
 }
 
 TEST(FixedWindow, CountResetsInNextWindow) {
     FixedWindowLimiter limiter(1, 1000);
 
     EXPECT_TRUE(limiter.allow("alice", 0).allowed);
-    EXPECT_FALSE(limiter.allow("alice", 999).allowed);   // same window
-    EXPECT_TRUE(limiter.allow("alice", 1000).allowed);   // new window
+    EXPECT_FALSE(limiter.allow("alice", 999).allowed);   
+    EXPECT_TRUE(limiter.allow("alice", 1000).allowed);  
 }
 
 TEST(FixedWindow, ClientsAreIndependent) {
@@ -43,14 +43,14 @@ TEST(FixedWindow, ClientsAreIndependent) {
 
     EXPECT_TRUE(limiter.allow("alice", 0).allowed);
     EXPECT_FALSE(limiter.allow("alice", 1).allowed);
-    EXPECT_TRUE(limiter.allow("bob", 1).allowed);  // bob has his own count
+    EXPECT_TRUE(limiter.allow("bob", 1).allowed); 
 }
 
 TEST(FixedWindow, BoundaryBurstLetsDoubleTheLimitThrough) {
     FixedWindowLimiter limiter(3, 1000);
 
-    // 3 requests at the very end of window 0...
+   
     for (int i = 0; i < 3; ++i) EXPECT_TRUE(limiter.allow("alice", 999).allowed);
-    // ...and 3 more one millisecond later, at the start of window 1.
+
     for (int i = 0; i < 3; ++i) EXPECT_TRUE(limiter.allow("alice", 1000).allowed);
 }

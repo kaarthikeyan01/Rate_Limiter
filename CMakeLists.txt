@@ -5,6 +5,9 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+# Needed by anything that uses std::thread
+find_package(Threads REQUIRED)
+
 # Limiter code, built once as a library
 add_library(ratelimiter
   src/fixed_window_limiter.cpp
@@ -23,7 +26,7 @@ FetchContent_MakeAvailable(googletest)
 enable_testing()
 include(GoogleTest)
 
-# One test program per limiter
+# One test program per area
 add_executable(fixed_limiter_tests tests/fixed_limiter_tests.cpp)
 target_link_libraries(fixed_limiter_tests PRIVATE ratelimiter GTest::gtest_main)
 gtest_discover_tests(fixed_limiter_tests)
@@ -43,3 +46,19 @@ gtest_discover_tests(token_bucket_test)
 add_executable(comparison_test tests/comparison_test.cpp)
 target_link_libraries(comparison_test PRIVATE ratelimiter GTest::gtest_main)
 gtest_discover_tests(comparison_test)
+
+# Concurrency tests: many threads hitting locked and sharded limiters
+add_executable(thread_safety_test tests/thread_safety_test.cpp)
+target_link_libraries(thread_safety_test PRIVATE ratelimiter GTest::gtest_main Threads::Threads)
+gtest_discover_tests(thread_safety_test)
+
+add_executable(sharded_limiter_test tests/sharded_limiter_test.cpp)
+target_link_libraries(sharded_limiter_test PRIVATE ratelimiter GTest::gtest_main Threads::Threads)
+gtest_discover_tests(sharded_limiter_test)
+
+# The race demo and the benchmark (not registered with ctest)
+add_executable(race_demo demo/demo.cpp)
+target_link_libraries(race_demo PRIVATE ratelimiter Threads::Threads)
+
+add_executable(bench bench/bench.cpp)
+target_link_libraries(bench PRIVATE ratelimiter Threads::Threads)

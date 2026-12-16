@@ -9,6 +9,7 @@ TokenBucketLimiter::TokenBucketLimiter(int64_t capacity, double refillPerSecond)
     : capacity(capacity), refillPerSecond(refillPerSecond) {}
 
 RateLimitResult TokenBucketLimiter::allow(const std::string& clientId, int64_t nowMs) {
+    
     auto it = clients.find(clientId);
     if (it == clients.end()) {
         it = clients.emplace(clientId,

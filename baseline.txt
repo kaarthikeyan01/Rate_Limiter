@@ -1,0 +1,23 @@
+hardware threads: 4
+
+version                threads           ops/sec   p50(ns)   p99(ns)
+fixed unlocked               1          16129542        70       380
+fixed locked                 1          13600429        80       240
+fixed locked                 2           4643481       110      1132
+fixed locked                 4           4097100       140     38523
+fixed locked                 8           4394782       191     27972
+sliding-log unlocked         1           8615975       121       491
+sliding-log locked           1           4667234       171       611
+sliding-log locked           2           1394969       361     39014
+sliding-log locked           4           1627948       341     96492
+sliding-log locked           8           1624873       381    116880
+sliding-ctr unlocked         1          17241034        70       220
+sliding-ctr locked           1          14523879        80       190
+sliding-ctr locked           2           3948422       120      1362
+sliding-ctr locked           4           3628287       150     39895
+sliding-ctr locked           8           4492135       180     27361
+token-bucket unlocked        1          17345540        70       160
+token-bucket locked          1          12978225        80       270
+token-bucket locked          2           5218986       110      1192
+token-bucket locked          4           5193783       120      7795
+token-bucket locked          8           5053403       161     28273

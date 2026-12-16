@@ -1,0 +1,39 @@
+hardware threads: 8
+
+version                threads           ops/sec   p50(ns)   p99(ns)
+fixed unlocked               1          10923199       120       301
+fixed locked                 1           7597369       130       301
+fixed locked                 2           1431021       191      1884
+fixed locked                 4           2202778       180      3206
+fixed locked                 8           2171612       120       922
+fixed sharded                1          12999754        90       200
+fixed sharded                2          13191117       120       632
+fixed sharded                4          13066795       140       792
+fixed sharded                8           8844186       150       942
+sliding-log unlocked         1           8499201       130       401
+sliding-log locked           1           5659211       141       531
+sliding-log locked           2           1745364       261     10519
+sliding-log locked           4           1647124       320     97874
+sliding-log locked           8            727323       331      1323
+sliding-log sharded          1           5565948       150       471
+sliding-log sharded          2           5482589       210       882
+sliding-log sharded          4           6089601       260      1142
+sliding-log sharded          8           1552192       331      1332
+sliding-ctr unlocked         1          15091072        80       190
+sliding-ctr locked           1          11387979        90       221
+sliding-ctr locked           2           3976813       130      1653
+sliding-ctr locked           4           4014868       130      2465
+sliding-ctr locked           8           2157750       110       922
+sliding-ctr sharded          1          12033164       100       211
+sliding-ctr sharded          2          14116520       120       581
+sliding-ctr sharded          4          17734684       140       882
+sliding-ctr sharded          8           8831843       150       942
+token-bucket unlocked        1          13783182        80       241
+token-bucket locked          1          13683656        90       200
+token-bucket locked          2           4210466       121      1673
+token-bucket locked          4           4409724       130      2675
+token-bucket locked          8           2645832       100       872
+token-bucket sharded         1          11190960       100       220
+token-bucket sharded         2          14922497       130       701
+token-bucket sharded         4          14952140       140       882
+token-bucket sharded         8           9204310       140       941
