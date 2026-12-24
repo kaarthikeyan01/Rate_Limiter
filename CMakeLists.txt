@@ -16,6 +16,15 @@ add_library(ratelimiter
   src/token_bucket_limiter.cpp)
 target_include_directories(ratelimiter PUBLIC include)
 
+# Redis-backed limiter, kept in its own library so programs that do not
+# use Redis do not have to link hiredis.
+# find_library searches the usual system folders for libhiredis and stores
+# its location in HIREDIS_LIB.
+find_library(HIREDIS_LIB hiredis REQUIRED)
+
+add_library(ratelimiter_redis src/redis_token_bucket_limiter.cpp)
+target_link_libraries(ratelimiter_redis PUBLIC ratelimiter ${HIREDIS_LIB} Threads::Threads)
+
 # GoogleTest, downloaded by CMake
 include(FetchContent)
 FetchContent_Declare(googletest
@@ -55,6 +64,10 @@ gtest_discover_tests(thread_safety_test)
 add_executable(sharded_limiter_test tests/sharded_limiter_test.cpp)
 target_link_libraries(sharded_limiter_test PRIVATE ratelimiter GTest::gtest_main Threads::Threads)
 gtest_discover_tests(sharded_limiter_test)
+
+add_executable(redis_limiter_test tests/redis_limiter_test.cpp)
+target_link_libraries(redis_limiter_test PRIVATE ratelimiter_redis GTest::gtest_main)
+gtest_discover_tests(redis_limiter_test)
 
 # The race demo and the benchmark (not registered with ctest)
 add_executable(race_demo demo/demo.cpp)
